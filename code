@@ -1,0 +1,110 @@
+
+import java.util.*;
+
+class Candidate {
+    int id;
+    String name;
+
+    Candidate(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+}
+
+public class EVotingSystem {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Store candidate details
+        ArrayList<Candidate> candidates = new ArrayList<>();
+
+        candidates.add(new Candidate(1, "Anil Kumar"));
+        candidates.add(new Candidate(2, "Harshitha"));
+        candidates.add(new Candidate(3, "Eshwar"));
+        candidates.add(new Candidate(4, "Ambresh"));
+
+        // Store voter IDs
+        HashSet<Integer> voted = new HashSet<>();
+
+        // Store vote counts
+        HashMap<Integer, Integer> votes = new HashMap<>();
+
+        for (Candidate c : candidates) {
+            votes.put(c.id, 0);
+        }
+
+        int choice;
+
+        do {
+            System.out.println("\n===== E-VOTING SYSTEM =====");
+            System.out.println("1. View Candidates");
+            System.out.println("2. Cast Vote");
+            System.out.println("3. Show Results");
+            System.out.println("4. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.println("\nCandidate List:");
+                    for (Candidate c : candidates) {
+                        System.out.println(c.id + ". " + c.name);
+                    }
+                    break;
+
+                case 2:
+                    System.out.print("Enter Voter ID: ");
+                    int voterId = sc.nextInt();
+
+                    if (voted.contains(voterId)) {
+                        System.out.println("You have already voted!");
+                        break;
+                    }
+
+                    System.out.println("\nSelect Candidate:");
+                    for (Candidate c : candidates) {
+                        System.out.println(c.id + ". " + c.name);
+                    }
+
+                    System.out.print("Enter Candidate ID: ");
+                    int candidateId = sc.nextInt();
+
+                    if (votes.containsKey(candidateId)) {
+                        voted.add(voterId);
+
+                        votes.put(candidateId,
+                            votes.get(candidateId) + 1);
+
+                        System.out.println("Vote submitted successfully!");
+                    } else {
+                        System.out.println("Invalid Candidate ID!");
+                    }
+                    break;
+
+                case 3:
+                    System.out.println("\n===== ELECTION RESULTS =====");
+
+                    for (Candidate c : candidates) {
+                        System.out.println(
+                            c.name + " : " + votes.get(c.id) + " votes"
+                        );
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("Thank you for voting!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
